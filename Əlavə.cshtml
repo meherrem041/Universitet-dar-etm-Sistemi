@@ -1,0 +1,67 @@
+﻿@model UniversitetSistemi.Models.Tələbə
+@{
+    ViewData["Title"] = "Yeni Tələbə";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header" style="background-color:#1a73e8; color:white;">
+            <h4 class="mb-0">➕ Yeni Tələbə Əlavə Et</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label>Ad</label>
+                        <input name="Ad" class="form-control" required />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Soyad</label>
+                        <input name="Soyad" class="form-control" required />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Ata Adı</label>
+                        <input name="AtaAdı" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Doğum Tarixi</label>
+                        <input name="DoğumTarixi" type="date" class="form-control" required />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Cins</label>
+                        <select name="Cins" class="form-control">
+                            <option>Kişi</option>
+                            <option>Qadın</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Email</label>
+                        <input name="Email" type="email" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Telefon</label>
+                        <input name="Telefon" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Fakültə</label>
+                        <select name="FakültəID" class="form-control" asp-items="ViewBag.Fakültələr"></select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Qrup</label>
+                        <select name="QrupID" class="form-control" asp-items="ViewBag.Qruplar"></select>
+                    </div>
+                    <div class="col-md-8 mb-3">
+                        <label>Ünvan</label>
+                        <input name="Ünvan" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Qeydiyyat Tarixi</label>
+                        <input name="QeydiyyatTarixi" type="date" class="form-control" required />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Saxla</button>
+                <a href="/Tələbə" class="btn btn-secondary">← Geri</a>
+            </form>
+        </div>
+    </div>
+</div>

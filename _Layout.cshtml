@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Universitet İdarəetmə Sistemi</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/UniversitetSistemi.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <style>
+        body {
+            background-color: #f0f4ff;
+        }
+
+        .navbar-custom {
+            background-color: #1a73e8;
+        }
+
+            .navbar-custom .navbar-brand {
+                color: white;
+                font-weight: bold;
+                font-size: 1.3rem;
+            }
+
+            .navbar-custom .nav-link {
+                color: rgba(255,255,255,0.85) !important;
+                font-size: 0.95rem;
+            }
+
+                .navbar-custom .nav-link:hover {
+                    color: white !important;
+                    background-color: rgba(255,255,255,0.15);
+                    border-radius: 6px;
+                }
+
+            .navbar-custom .navbar-toggler-icon {
+                filter: invert(1);
+            }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-item:hover {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+        }
+
+        footer {
+            background-color: #1a73e8;
+            color: white !important;
+        }
+
+            footer a {
+                color: rgba(255,255,255,0.8) !important;
+            }
+
+                footer a:hover {
+                    color: white !important;
+                }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-custom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    🎓 Universitet İdarəetmə Sistemi
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-fill"></i> Ana Səhifə
+                            </a>
+                        </li>
+
+                        <!-- Tələbə -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown">
+                                <i class="bi bi-people-fill"></i> Tələbələr
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/Tələbə">📋 Tələbə Siyahısı</a></li>
+                                <li><a class="dropdown-item" href="/Tələbə/Əlavə">➕ Yeni Tələbə</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Akademik -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown">
+                                <i class="bi bi-book-fill"></i> Akademik
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/Fənn">📚 Fənlər</a></li>
+                                <li><a class="dropdown-item" href="/DərsCədvəli">🗓️ Dərs Cədvəli</a></li>
+                                <li><a class="dropdown-item" href="/Qiymət">📝 Qiymətlər</a></li>
+                                <li><a class="dropdown-item" href="/Davamiyyət">✅ Davamiyyət</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Kadr -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown">
+                                <i class="bi bi-person-badge-fill"></i> Kadr
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/Müəllim">👨‍🏫 Müəllimlər</a></li>
+                                <li><a class="dropdown-item" href="/Fakültə">🏛️ Fakültələr</a></li>
+                                <li><a class="dropdown-item" href="/Qrup">👥 Qruplar</a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top py-3 mt-4">
+        <div class="container text-center">
+            &copy; 2026 - Universitet İdarəetmə Sistemi
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
